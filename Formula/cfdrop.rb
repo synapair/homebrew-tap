@@ -1,26 +1,26 @@
 class Cfdrop < Formula
   desc "CF Drop — BYOA static file hosting & sharing on Cloudflare Workers, R2, and KV"
   homepage "https://github.com/synapair/cfdrop"
-  version "0.2.1"
+  version "0.2.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/synapair/cfdrop/releases/download/v#{version}/cfdrop-cli-darwin-arm64.tar.gz"
-      sha256 "40467a81bb9edf399902f7e6e3a49dfbaed1fd3469679125f470a90c70a54f2a"
+      sha256 "1970a2b8be057ec3f8f6dbf75fb7b39290aace23634082d14c8d878ebe6b4e47"
     else
       url "https://github.com/synapair/cfdrop/releases/download/v#{version}/cfdrop-cli-darwin-x64.tar.gz"
-      sha256 "6dcc53488104cc3a52894e8d867e9d7903157eb55684da11191b85290c5932c8"
+      sha256 "125b1ab0018d6ab55f69295243ee27eac64bb6d3e75c525bee81b7c887e08ad6"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/synapair/cfdrop/releases/download/v#{version}/cfdrop-cli-linux-arm64.tar.gz"
-      sha256 "2d18d9125a5ce673456ea1a619f102fc5e74c523f48c178f2f881453aeaa1c65"
+      sha256 "be79d4589f534dacc10cac7c90072a28e91e6739ab848814f488b2334362a77d"
     else
       url "https://github.com/synapair/cfdrop/releases/download/v#{version}/cfdrop-cli-linux-x64.tar.gz"
-      sha256 "88f60789bd632346e6188821a9a5ba8de96e6f1e0a0769759400cc016694f4ab"
+      sha256 "2fe9c6cec568ed52ba6a5f907bb7971ac6238e684011dfa5e0d1f9e7ab6c6855"
     end
   end
 
