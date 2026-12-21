@@ -1,9 +1,9 @@
 cask "cfdrop" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.2.2"
-  sha256 arm:   "8da4e2537f949d48a234ca9416ae38dc2ef5b3f7889d3e516adf55d7cd50a010",
-         intel: "8ea47d9a1e67c48d730cfc3d2476046ad2046d641341d4796b6be93af9ef7707"
+  version "0.3.0"
+  sha256 arm:   "896996ec459c5439cc8d6d6a49c6974442c7075c5fa157b7dca26abed28adf51",
+         intel: "68b19992e151d8612104305626a16ea9a63c621227fecdf7582c88cff347a963"
 
   url "https://github.com/synapair/cfdrop/releases/download/v#{version}/cfdrop-app-darwin-#{arch}.app.zip"
   name "CF Drop"
@@ -15,9 +15,18 @@ cask "cfdrop" do
     strategy :github_latest
   end
 
+  depends_on macos: ">= :monterey"
+
   app "CF Drop.app"
+
+  # Finder Quick Actions the app registers on first launch.
+  uninstall delete: [
+    "~/Library/Services/CF Drop - Open.workflow",
+    "~/Library/Services/CF Drop - Share.workflow",
+  ]
 
   zap trash: [
     "~/.config/cfdrop",
+    "~/Library/Application Support/CF Drop",
   ]
 end
