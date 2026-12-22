@@ -1,13 +1,13 @@
 cask "cfdrop" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.3.0"
-  sha256 arm:   "896996ec459c5439cc8d6d6a49c6974442c7075c5fa157b7dca26abed28adf51",
-         intel: "68b19992e151d8612104305626a16ea9a63c621227fecdf7582c88cff347a963"
+  version "0.4.0"
+  sha256 arm:   "f2de9cb4afc354100fedafba019d2d79532c4513aeae433bb51504e2176cbfcd",
+         intel: "5bff74d7bab5354098a47de3079b3c53bdb9f41046de3c8383e752f2b3baa294"
 
   url "https://github.com/synapair/cfdrop/releases/download/v#{version}/cfdrop-app-darwin-#{arch}.app.zip"
   name "CF Drop"
-  desc "BYOA static file hosting & sharing on Cloudflare Workers, R2, and Workers KV"
+  desc "Share files from your own Cloudflare account"
   homepage "https://github.com/synapair/cfdrop"
 
   livecheck do
@@ -15,18 +15,16 @@ cask "cfdrop" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :monterey"
+  depends_on macos: ">= :ventura"
 
   app "CF Drop.app"
 
-  # Finder Quick Actions the app registers on first launch.
-  uninstall delete: [
-    "~/Library/Services/CF Drop - Open.workflow",
-    "~/Library/Services/CF Drop - Share.workflow",
-  ]
-
+  # The Services entries were created by versions before the native app.
   zap trash: [
     "~/.config/cfdrop",
     "~/Library/Application Support/CF Drop",
+    "~/Library/Preferences/dev.cfdrop.app.plist",
+    "~/Library/Services/CF Drop - Open.workflow",
+    "~/Library/Services/CF Drop - Share.workflow",
   ]
 end
