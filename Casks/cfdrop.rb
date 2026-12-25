@@ -1,9 +1,9 @@
 cask "cfdrop" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.4.0"
-  sha256 arm:   "f2de9cb4afc354100fedafba019d2d79532c4513aeae433bb51504e2176cbfcd",
-         intel: "5bff74d7bab5354098a47de3079b3c53bdb9f41046de3c8383e752f2b3baa294"
+  version "0.4.1"
+  sha256 arm:   "78086c39eb1a4cd795909912d425d905a47493d2147fe806ae5a02137dce82f1",
+         intel: "672131d55a69fc4fef6c7619f2f005160516d574dd85bcafa6c88c6af0330bf5"
 
   url "https://github.com/synapair/cfdrop/releases/download/v#{version}/cfdrop-app-darwin-#{arch}.app.zip"
   name "CF Drop"
@@ -15,7 +15,7 @@ cask "cfdrop" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "CF Drop.app"
 
